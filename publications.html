@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Publications - ECOWAS Cyberportal</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { jost: ['Jost', 'sans-serif'] },
+          colors: {
+            'ecowas-green': '#1B7340',
+            'ecowas-yellow': '#FCD116',
+            'ecowas-red': '#CE1126',
+            'ecowas-dark': '#1A3A5C',
+            'ecowas-teal': '#0D7377',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Jost', sans-serif; }
+    .dropdown-menu { opacity: 0; visibility: hidden; transform: translateY(-10px); transition: all 0.3s ease; }
+    .dropdown-menu.show { opacity: 1; visibility: visible; transform: translateY(0); }
+    .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
+    .reveal.active { opacity: 1; transform: translateY(0); }
+    .mobile-menu { transform: translateX(100%); transition: transform 0.3s ease-in-out; }
+    .mobile-menu.open { transform: translateX(0); }
+    .mobile-menu-overlay { opacity: 0; visibility: hidden; transition: all 0.3s ease; }
+    .mobile-menu-overlay.open { opacity: 1; visibility: visible; }
+  </style>
+</head>
+<body class="font-jost text-sm">
+  <!-- Top Color Bar -->
+  <div class="h-2 flex fixed top-0 left-0 right-0 z-[60]">
+    <div class="flex-1 bg-ecowas-green"></div>
+    <div class="flex-1 bg-ecowas-yellow"></div>
+    <div class="flex-1 bg-ecowas-red"></div>
+  </div>
+
+  <!-- Mobile Menu Overlay -->
+  <div id="mobileOverlay" class="mobile-menu-overlay fixed inset-0 bg-black/50 z-[70] lg:hidden" onclick="closeMobileMenu()"></div>
+  
+  <!-- Mobile Menu -->
+  <div id="mobileMenu" class="mobile-menu fixed top-0 right-0 h-full w-80 max-w-full bg-white z-[80] lg:hidden shadow-2xl">
+    <div class="p-6">
+      <div class="flex justify-between items-center mb-8">
+        <span class="text-lg font-semibold text-ecowas-dark">Menu</span>
+        <button onclick="closeMobileMenu()" class="p-2 hover:bg-gray-100 rounded-lg">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <nav class="space-y-4">
+        <a href="index.html" class="block py-3 px-4 text-ecowas-dark font-medium hover:bg-ecowas-green/10 rounded-lg">HOME</a>
+        <a href="cybersecurity.html" class="block py-3 px-4 text-ecowas-dark font-medium hover:bg-ecowas-green/10 rounded-lg">CYBERSECURITY</a>
+        <a href="#" class="block py-3 px-4 text-ecowas-dark font-medium hover:bg-ecowas-green/10 rounded-lg">CYBERCRIME</a>
+        <a href="publications.html" class="block py-3 px-4 text-ecowas-teal font-medium bg-ecowas-green/10 rounded-lg">PUBLICATIONS</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Sticky Navbar -->
+  <nav class="sticky top-2 bg-white z-50 shadow-sm">
+    <div class="max-w-7xl mx-auto px-6 lg:px-12 xl:px-20 py-3">
+      <div class="flex items-center justify-between">
+        <div class="flex-shrink-0">
+          <a href="index.html">
+            <svg class="h-16 lg:h-20 w-auto" viewBox="0 0 114 108" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M56.9654 96.9973C31.5476 96.9973 10.946 77.7144 10.946 53.9186C10.946 30.1227 31.5476 10.8399 56.9654 10.8399C82.3833 10.8399 102.985 30.1227 102.985 53.9186C102.985 77.6928 82.3833 96.9973 56.9654 96.9973ZM56.9885 0C25.51 0 0 24.1629 0 53.9833C0 83.8037 25.51 107.967 56.9885 107.967C88.4669 107.967 114 83.8037 114 53.9833C113.977 24.1629 88.4669 0 56.9885 0Z" fill="#229131"/>
+              <circle cx="57" cy="54" r="30" fill="#FCEA0D"/>
+              <circle cx="57" cy="54" r="22" fill="#229131"/>
+            </svg>
+          </a>
+        </div>
+        <div class="hidden lg:flex items-center space-x-8">
+          <a href="index.html" class="text-ecowas-dark font-medium hover:text-ecowas-green transition-colors">HOME</a>
+          <div class="relative" id="cyberSecurityDropdown">
+            <button class="flex items-center gap-1 text-ecowas-dark font-medium hover:text-ecowas-green transition-colors">
+              CYBERSECURITY
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </button>
+          </div>
+          <div class="relative" id="cybercrimeDropdown">
+            <button class="flex items-center gap-1 text-ecowas-dark font-medium hover:text-ecowas-green transition-colors">
+              CYBERCRIME
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </button>
+          </div>
+          <a href="publications.html" class="text-ecowas-teal font-medium">PUBLICATIONS</a>
+        </div>
+        <button onclick="openMobileMenu()" class="lg:hidden p-2 hover:bg-gray-100 rounded-lg">
+          <svg class="w-6 h-6 text-ecowas-dark" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    
+    <!-- Dropdowns -->
+    <div id="cyberSecurityMenu" class="dropdown-menu fixed left-0 right-0 bg-white shadow-lg border-t z-50" style="top: 100px;">
+      <div class="max-w-7xl mx-auto px-6 lg:px-12 xl:px-20 py-8">
+        <div class="grid grid-cols-3 gap-8">
+          <a href="cybersecurity.html" class="flex items-start gap-4 p-4 rounded-xl hover:bg-gray-50 transition-colors group">
+            <div class="w-12 h-12 rounded-full bg-green-100 flex items-center justify-
